@@ -5,7 +5,7 @@
 Summary: Utilities for monitoring process activities
 Name: psacct
 Version: 6.6.1
-Release: 11%{?dist}
+Release: 13%{?dist}
 License: GPLv3+
 Group: Applications/System
 URL: http://www.gnu.org/software/acct/
@@ -25,6 +25,8 @@ Patch5: psacct-6.6.1-RH-man-page-scan.patch
 # Partial replacement for Patch3: psacct-6.3.2-man-pages.patch
 Patch6: psacct-6.6.1-man-dump-acct.patch
 Patch7: psacct-6.6.1-dump-acct-to-dump-utmp.patch
+Patch8: psacct-6.6.1-lastcomm-show-pid.patch
+Patch9: psacct-6.6.1-lastcomm-bad-file-sigsegv.patch
 
 Conflicts: filesystem < 3
 Conflicts: systemd < 39-1
@@ -60,6 +62,8 @@ commands.
 %patch5 -p1 -b .rh-man-scan
 %patch6 -p1 -b .man-dump-acct
 %patch7 -p1 -b .man-dump-utmp 
+%patch8 -p1
+%patch9 -p1
 
 # fixing 'gets' undeclared
 sed -i 's|.*(gets,.*||g' lib/stdio.in.h
@@ -165,6 +169,14 @@ fi
 
 
 %changelog
+* Mon Mar 20 2017 Jan Rybar <jrybar@redhat.com> - 6.6.1.13
+- lastcomm: fix of segfault if invalid file given
+- Resolves: rhbz#1398620
+
+* Thu Feb 09 2017 Jan Rybar <jrybar@redhat.com> - 6.6.1.12
+- lastcomm: processes are now printed with their PIDs and PPIDs
+- Resolves: rhbz#1255183
+
 * Thu Jul 28 2016 Jan Rybar <jrybar@redhat.com> - 6.6.1.11
 - Fixing occurrences of dump-acct in dump-utmp man page
 - Resolves: rhbz#1240948
