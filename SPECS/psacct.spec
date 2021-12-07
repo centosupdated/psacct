@@ -4,7 +4,7 @@
 Summary: Utilities for monitoring process activities
 Name: psacct
 Version: 6.6.4
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/acct/
 
@@ -133,6 +133,10 @@ touch /var/account/pacct && chmod 0600 /var/account/pacct
 
 
 %changelog
+* Thu Oct 28 2021 Jan Rybar <jrybar@redhat.com> - 6.6.4-12
+- post-rotate script aligned with systemd usage
+- Resolves: rhbz#2015020
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 6.6.4-11
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
